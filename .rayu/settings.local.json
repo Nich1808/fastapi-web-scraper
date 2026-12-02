@@ -50,7 +50,15 @@
       "Bash(B=http://127.0.0.1:8000 curl -s -o /dev/null -w \"1 health      %{http_code}\\\\n\" $B/ curl -s -o /dev/null -w \"2 docs        %{http_code}\\\\n\" $B/docs echo \"3 title\")",
       "Bash(curl -s --max-time 30 \"$B/scrape/title?url=https://example.com\" echo)",
       "Bash(curl -s --max-time 30 -X POST $B/scrape/links -H \"Content-Type: application/json\" -d '{\"\"\"\"url\"\"\"\":\"\"\"\"https://example.com\"\"\"\",\"\"\"\"scope\"\"\"\":\"\"\"\"external\"\"\"\"}' echo)",
-      "Bash(curl -s --max-time 60 \"$B/scrape/news?url=https://news.ycombinator.com\")"
+      "Bash(curl -s --max-time 60 \"$B/scrape/news?url=https://news.ycombinator.com\")",
+      "Bash(B=http://127.0.0.1:8000)",
+      "Bash(curl -s -o /dev/null -w \"1 health %{http_code}\\\\n\" --max-time 10 $B/)",
+      "Bash(curl -s -o /dev/null -w \"2 docs %{http_code}\\\\n\" --max-time 10 $B/docs)",
+      "Bash(curl -s --max-time 30 \"$B/scrape/title?url=https://example.com\")",
+      "Bash(curl -s --max-time 30 -X POST $B/scrape/links -H \"Content-Type: application/json\" -d '{\"\"url\"\":\"\"https://example.com\"\",\"\"scope\"\":\"\"external\"\"}')",
+      "Bash(curl -s --max-time 30 \"http://127.0.0.1:8123/scrape/news?url=https://example.com\")",
+      "Bash(curl -s --max-time 20 \"http://127.0.0.1:8123/scrape/links?x=1\" -o /dev/null -w \"links get %{http_code}\\\\n\")",
+      "Bash(python -m compileall -q app)"
     ]
   }
 }

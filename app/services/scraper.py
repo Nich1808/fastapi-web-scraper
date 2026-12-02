@@ -507,6 +507,16 @@ def _detect_articles(
         for kids in groups.values():
             if len(kids) < 3:
                 continue
+            # News cards link to their article. Requiring anchors keeps plain
+            # paragraphs (e.g. example.com's text blocks) from being treated
+            # as article cards.
+            anchored = sum(
+                1
+                for k in kids
+                if (k.name == "a" and k.get("href")) or k.find("a", href=True)
+            )
+            if anchored < 3:
+                continue
             qualities = [child_quality(k) for k in kids]
             if sum(1 for q in qualities if q) < 3:
                 continue
