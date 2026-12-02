@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \":*)",
+      "Bash(python -c \"import fastapi,httpx,bs4,pydantic; print\\(''deps ok'', fastapi.__version__\\)\")",
+      "Bash(python -m pip install -q -r requirements.txt)",
+      "Bash(python -c \"import fastapi,httpx,bs4,pydantic; print\\(''''deps ok, fastapi'''', fastapi.__version__\\)\")",
+      "Bash(curl -s \"http://127.0.0.1:8011/scrape/title?url=https://example.com\")",
+      "Bash(curl -s -X POST \"http://127.0.0.1:8011/scrape/links\" -H \"Content-Type: application/json\" -d '{\"\"\"\"url\"\"\"\":\"\"\"\"https://example.com\"\"\"\",\"\"\"\"internal_only\"\"\"\":true}')",
+      "Bash(curl -s \"http://127.0.0.1:8011/scrape/news?url=https://news.ycombinator.com\")",
+      "Bash(curl -s -w \" [%{http_code}]\" \"http://127.0.0.1:8011/scrape/title?url=http://localhost\")",
+      "Bash(curl -s -X POST \"http://127.0.0.1:8011/scrape/links\" -H \"Content-Type: application/json\" -d '{\"\"\"\"url\"\"\"\":\"\"\"\"https://example.com\"\"\"\"}')",
+      "Bash(curl -s -w \" [%{http_code}]\" -X POST \"http://127.0.0.1:8011/scrape/links\" -H \"Content-Type: application/json\" -d '{\"\"\"\"url\"\"\"\":\"\"\"\"not-a-url\"\"\"\"}')",
+      "Bash(curl -s -X POST \"http://127.0.0.1:8011/scrape/links\" -H \"Content-Type: application/json\" -d '{\"\"\"\"url\"\"\"\":\"\"\"\"https://news.ycombinator.com\"\"\"\",\"\"\"\"internal_only\"\"\"\":true}')",
+      "Bash(pkill -f \"uvicorn app.main:app\")"
+    ]
+  }
+}
